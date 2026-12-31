@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0908" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Peel & Polish — iki elle oynanan, tamamen prosedürel sesli ve dokunsal bir soyup parlatma odak aracı."
+    />
+    <title>Peel &amp; Polish — Soy &amp; Parlat</title>
+    <script type="module" crossorigin src="/assets/index-DHJo9WXs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CjxuVGKi.css">
+  </head>
+  <body>
+    <div class="backdrop-glow" aria-hidden="true"></div>
+    <canvas id="stage" aria-label="Soyup parlatma alanı"></canvas>
+    <div id="veil" class="veil" aria-hidden="true"></div>
+    <div id="glassFlash" class="glass-flash" aria-hidden="true"></div>
+
+    <!-- Yazısız, nabız gibi atan iki parmak işareti -->
+    <div id="hints" class="hints" aria-hidden="true">
+      <div id="leftHint" class="finger-hint finger-hint--left">
+        <svg viewBox="0 0 96 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="hint-motion" d="M10 42C10 23 23 9 41 6" />
+          <path class="hint-motion" d="M33 4L42 6L38 15" />
+          <path class="hint-motion" d="M86 58C86 74 75 86 58 91" />
+          <path class="hint-motion" d="M66 93L57 91L61 82" />
+          <circle class="hint-ring" cx="48" cy="42" r="29" />
+          <circle class="hint-ring hint-ring--late" cx="48" cy="42" r="29" />
+          <path
+            class="hint-hand"
+            d="M39 92V42c0-5.6 4.4-10 10-10s10 4.4 10 10v24.5l12.5 6.3c4.6 2.3 7.5 7 7.5 12.1v3.6c0 12.4-10 22.5-22.5 22.5h-8.2c-6 0-11.7-2.9-15.2-7.8L18.7 80.6c-3.1-4.4-1.4-10.5 3.5-12.7 3.7-1.7 7.9-.7 10.4 2.3L39 77.5"
+          />
+        </svg>
+      </div>
+      <div id="rightHint" class="finger-hint finger-hint--right">
+        <svg viewBox="0 0 96 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="hint-ring" cx="48" cy="42" r="29" />
+          <circle class="hint-ring hint-ring--late" cx="48" cy="42" r="29" />
+          <path
+            class="hint-hand"
+            d="M39 92V42c0-5.6 4.4-10 10-10s10 4.4 10 10v24.5l12.5 6.3c4.6 2.3 7.5 7 7.5 12.1v3.6c0 12.4-10 22.5-22.5 22.5h-8.2c-6 0-11.7-2.9-15.2-7.8L18.7 80.6c-3.1-4.4-1.4-10.5 3.5-12.7 3.7-1.7 7.9-.7 10.4 2.3L39 77.5"
+          />
+          <path class="hint-motion" d="M48 110v17" />
+          <path class="hint-motion" d="M40 120L48 128L56 120" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="ui">
+      <div class="readout" aria-live="off">
+        <div id="safeCounter" class="safe-counter">Güvenli Eller: 00:00</div>
+        <div id="combo" class="combo">Kombo ×0</div>
+      </div>
+
+      <div class="top-actions" role="group" aria-label="Görünüm ve özet">
+        <button id="stealthBtn" class="icon-btn" type="button" aria-pressed="false" title="Gizli Karanlık Mod">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6Z" />
+          </svg>
+        </button>
+        <button id="soundBtn" class="icon-btn" type="button" aria-pressed="true" title="Ses Kapat">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.6h3.4L12 5.8v12.4l-4.6-3.8H4Z" />
+            <path d="M15.2 9.2a4 4 0 0 1 0 5.6" />
+            <path d="M17.8 6.7a7.6 7.6 0 0 1 0 10.6" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.6h3.4L12 5.8v12.4l-4.6-3.8H4Z" />
+            <path d="M15.4 9.4l5 5.2M20.4 9.4l-5 5.2" />
+          </svg>
+        </button>
+        <button id="summaryBtn" class="icon-btn" type="button" title="Süre Özeti" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8.2" />
+            <path d="M12 7.4V12l3.1 1.9" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="materialDock" class="material-dock" role="group" aria-label="Doku seçimi"></div>
+    </div>
+
+    <div id="drawerScrim" class="drawer-scrim" aria-hidden="true"></div>
+    <aside
+      id="summaryDrawer"
+      class="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <span id="drawerTitle" class="drawer-kicker">ÖZET</span>
+        <button id="drawerClose" class="drawer-close" type="button" aria-label="Özeti kapat" title="Kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="summaryMessage" class="summary-message">Ellerin şu an güvende.</p>
+
+      <div class="drawer-rule"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <span id="stripCount" class="stat-value">0</span>
+          <span class="stat-label">Soyulan şerit</span>
+        </div>
+        <div class="stat">
+          <span id="blockCount" class="stat-value">0</span>
+          <span class="stat-label">Tamamlanan blok</span>
+        </div>
+        <div class="stat">
+          <span id="maxCombo" class="stat-value">0</span>
+          <span class="stat-label">En uzun kombo</span>
+        </div>
+      </div>
+
+      <div class="current-material">
+        <span id="summaryMaterialDot" class="current-material-dot" aria-hidden="true"></span>
+        <div>
+          <span class="current-material-label">Şu anki doku</span>
+          <span id="summaryMaterialName" class="current-material-name">Sıcak Balmumu</span>
+        </div>
+      </div>
+
+      <p class="drawer-note">Tamamlayıcı odak aracıdır; tıbbi tedavi yerine geçmez.</p>
+    </aside>
+
+    <label class="ios-haptic" aria-hidden="true">
+      <input id="iosHapticSwitch" type="checkbox" switch tabindex="-1" />
+    </label>
+
+    <noscript>Bu oyun için JavaScript gerekli.</noscript>
+  </body>
+</html>
